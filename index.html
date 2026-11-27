@@ -369,12 +369,15 @@
         try {
             // Gemini 3 flash preview APIのエンドポイント (推奨モデル)
             //const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`;
             const safePrompt = prompt + "\n\n必ず以下のJSONフォーマット、または適切なJSONオブジェクトの形式で出力してください。";
    
             const response = await fetch(url, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-goog-api-key': apiKey
+                },
                 body: JSON.stringify({
                     contents: [{ parts: [{ text: safePrompt }] }],
                     generationConfig: {
